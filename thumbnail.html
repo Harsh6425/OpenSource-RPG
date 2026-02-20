@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenSource RPG Thumbnail</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: #111;
+      }
+
+      .thumbnail {
+        width: 1200px;
+        height: 800px;
+        background: linear-gradient(135deg, #0a0a12, #12121f, #0e0e1a);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Inter", sans-serif;
+        color: #fff;
+      }
+
+      /* Animated gradient orbs */
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.5;
+        animation: float 8s ease-in-out infinite;
+      }
+      .orb-1 {
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, #8b5cf6, transparent);
+        top: -100px;
+        left: -80px;
+        animation-delay: 0s;
+      }
+      .orb-2 {
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(circle, #f59e0b, transparent);
+        bottom: -120px;
+        right: -60px;
+        animation-delay: 2s;
+        opacity: 0.35;
+      }
+      .orb-3 {
+        width: 250px;
+        height: 250px;
+        background: radial-gradient(circle, #10b981, transparent);
+        top: 50%;
+        left: 60%;
+        animation-delay: 4s;
+        opacity: 0.25;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(20px, -20px) scale(1.05);
+        }
+      }
+
+      /* Grid pattern */
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+        background-size: 50px 50px;
+      }
+
+      /* Content */
+      .content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+
+      /* Shield icon */
+      .shield {
+        width: 110px;
+        height: 110px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .shield-inner {
+        width: 90px;
+        height: 90px;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.2),
+          rgba(139, 92, 246, 0.05)
+        );
+        border: 2px solid rgba(139, 92, 246, 0.5);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 0 40px rgba(139, 92, 246, 0.3),
+          inset 0 0 30px rgba(139, 92, 246, 0.1);
+        position: relative;
+      }
+      .shield-inner::before {
+        content: "⚔️";
+        font-size: 42px;
+      }
+      .shield-glow {
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(139, 92, 246, 0.2),
+          transparent 70%
+        );
+        animation: pulse 3s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.15);
+          opacity: 0.8;
+        }
+      }
+
+      .title {
+        font-size: 72px;
+        font-weight: 900;
+        letter-spacing: -2px;
+        line-height: 1;
+        background: linear-gradient(135deg, #fff, #c4b5fd, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        font-size: 20px;
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 400;
+        letter-spacing: 0.5px;
+        max-width: 600px;
+      }
+
+      /* Floating badges */
+      .badges {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .badge-pill {
+        padding: 8px 18px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        backdrop-filter: blur(10px);
+      }
+      .badge-xp {
+        background: rgba(139, 92, 246, 0.15);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        color: #c4b5fd;
+      }
+      .badge-streak {
+        background: rgba(245, 158, 11, 0.15);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        color: #fcd34d;
+      }
+      .badge-level {
+        background: rgba(16, 185, 129, 0.15);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: #6ee7b7;
+      }
+      .badge-rank {
+        background: rgba(59, 130, 246, 0.15);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: #93c5fd;
+      }
+
+      /* Floating XP numbers */
+      .float-xp {
+        position: absolute;
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+        opacity: 0.3;
+        animation: floatUp 6s ease-in-out infinite;
+      }
+      .xp-1 {
+        top: 15%;
+        left: 8%;
+        font-size: 22px;
+        color: #8b5cf6;
+        animation-delay: 0s;
+      }
+      .xp-2 {
+        top: 70%;
+        right: 10%;
+        font-size: 18px;
+        color: #f59e0b;
+        animation-delay: 1.5s;
+      }
+      .xp-3 {
+        top: 25%;
+        right: 15%;
+        font-size: 26px;
+        color: #10b981;
+        animation-delay: 3s;
+      }
+      .xp-4 {
+        bottom: 20%;
+        left: 12%;
+        font-size: 20px;
+        color: #c4b5fd;
+        animation-delay: 4s;
+      }
+      .xp-5 {
+        top: 50%;
+        left: 5%;
+        font-size: 16px;
+        color: #fcd34d;
+        animation-delay: 2s;
+      }
+
+      @keyframes floatUp {
+        0%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.3;
+        }
+        50% {
+          transform: translateY(-15px);
+          opacity: 0.6;
+        }
+      }
+
+      /* Corner badges */
+      .corner-badge {
+        position: absolute;
+        font-size: 36px;
+        opacity: 0.4;
+        animation: spin-slow 20s linear infinite;
+      }
+      .cb-1 {
+        top: 40px;
+        right: 80px;
+        animation-delay: 0s;
+      }
+      .cb-2 {
+        bottom: 60px;
+        left: 70px;
+        animation-delay: 5s;
+      }
+      .cb-3 {
+        top: 80px;
+        left: 140px;
+        animation-delay: 10s;
+        opacity: 0.3;
+      }
+      .cb-4 {
+        bottom: 50px;
+        right: 140px;
+        animation-delay: 15s;
+        opacity: 0.3;
+      }
+
+      @keyframes spin-slow {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Tech bar at bottom */
+      .tech-bar {
+        position: absolute;
+        bottom: 30px;
+        display: flex;
+        gap: 20px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.25);
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .tech-bar span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .tech-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(139, 92, 246, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="thumbnail">
+      <!-- Background effects -->
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-bg"></div>
+
+      <!-- Floating XP numbers -->
+      <div class="float-xp xp-1">+30 XP</div>
+      <div class="float-xp xp-2">+20 XP</div>
+      <div class="float-xp xp-3">+50 XP</div>
+      <div class="float-xp xp-4">+10 XP</div>
+      <div class="float-xp xp-5">+5 XP</div>
+
+      <!-- Corner emoji badges -->
+      <div class="corner-badge cb-1">🏆</div>
+      <div class="corner-badge cb-2">🔥</div>
+      <div class="corner-badge cb-3">⭐</div>
+      <div class="corner-badge cb-4">🚀</div>
+
+      <!-- Main content -->
+      <div class="content">
+        <div class="shield">
+          <div class="shield-glow"></div>
+          <div class="shield-inner"></div>
+        </div>
+
+        <div class="title">OpenSource RPG</div>
+
+        <div class="subtitle">
+          Turn every contribution into progress. Make open source addictive.
+        </div>
+
+        <div class="badges">
+          <div class="badge-pill badge-xp">⚡ 1,850 XP</div>
+          <div class="badge-pill badge-streak">🔥 32-Day Streak</div>
+          <div class="badge-pill badge-level">🛡️ Level 6</div>
+          <div class="badge-pill badge-rank">👑 Rank #1</div>
+        </div>
+      </div>
+
+      <!-- Tech bar -->
+      <div class="tech-bar">
+        <span
+          ><div class="tech-dot"></div>
+          Next.js</span
+        >
+        <span
+          ><div class="tech-dot"></div>
+          TypeScript</span
+        >
+        <span
+          ><div class="tech-dot"></div>
+          Prisma</span
+        >
+        <span
+          ><div class="tech-dot"></div>
+          GitHub API</span
+        >
+        <span
+          ><div class="tech-dot"></div>
+          Framer Motion</span
+        >
+      </div>
+    </div>
+  </body>
+</html>
